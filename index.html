@@ -1,11 +1,696 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <title>My Personal Site</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Roberto Cuellar III | Portfolio</title>
+
+    <style>
+
+        /* -------------------- */
+        /* BASIC PAGE STYLING   */
+        /* -------------------- */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f7fa;
+            color: #222222;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin-top: 0;
+        }
+
+
+        /* -------------------- */
+        /* NAVIGATION BAR       */
+        /* -------------------- */
+
+        nav {
+            background-color: #172a46;
+            padding: 18px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #9fc5ff;
+        }
+
+
+        /* -------------------- */
+        /* HERO SECTION         */
+        /* -------------------- */
+
+        .hero {
+            background-color: #223f66;
+            color: white;
+            text-align: center;
+            padding: 75px 20px;
+        }
+
+        .profile-picture {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 5px solid #7892b5;
+            background-color: #d9e2ef;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444444;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 5px;
+        }
+
+        .hero h2 {
+            font-size: 21px;
+            font-weight: normal;
+            color: #d5e0ef;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 20px auto 0;
+            color: #e4eaf2;
+        }
+
+
+        /* -------------------- */
+        /* GENERAL SECTIONS     */
+        /* -------------------- */
+
+        section {
+            padding: 60px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #223f66;
+            font-size: 30px;
+            margin-bottom: 35px;
+        }
+
+
+        /* -------------------- */
+        /* ABOUT / MISSION      */
+        /* -------------------- */
+
+        .about-container {
+            max-width: 950px;
+            margin: auto;
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 350px;
+            height: 230px;
+            background-color: #dce4ee;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555555;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            color: #223f66;
+            font-size: 30px;
+        }
+
+
+        /* -------------------- */
+        /* SKILLS SECTION       */
+        /* -------------------- */
+
+        .skills {
+            background-color: #223f66;
+            color: white;
+            text-align: center;
+        }
+
+        .skills .section-title {
+            color: white;
+        }
+
+        .skills-intro {
+            margin-bottom: 30px;
+            color: #dce5f0;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .skill {
+            background-color: #526f94;
+            padding: 12px 20px;
+            border-radius: 7px;
+        }
+
+
+        /* -------------------- */
+        /* ACCOMPLISHMENTS      */
+        /* -------------------- */
+
+        .accomplishments {
+            background-color: white;
+        }
+
+        .card-container {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background-color: #f5f7fa;
+            width: 280px;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            border: 1px solid #dce2e8;
+        }
+
+        .card h3 {
+            color: #223f66;
+        }
+
+
+        /* -------------------- */
+        /* INSPIRATIONS         */
+        /* -------------------- */
+
+        .inspirations {
+            background-color: #eef2f7;
+            text-align: center;
+        }
+
+        .inspiration-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .inspiration {
+            width: 250px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .inspiration h3 {
+            color: #223f66;
+        }
+
+
+        /* -------------------- */
+        /* PROJECTS SECTION     */
+        /* -------------------- */
+
+        .projects {
+            background-color: white;
+        }
+
+        .project-card {
+            width: 300px;
+            background-color: #f5f7fa;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #dce2e8;
+        }
+
+        .project-image {
+            height: 160px;
+            background-color: #cad5e3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444444;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 {
+            color: #223f66;
+        }
+
+
+        /* -------------------- */
+        /* CONTACT SECTION      */
+        /* -------------------- */
+
+        .contact {
+            background-color: #172a46;
+            color: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 30px;
+        }
+
+        .contact a {
+            color: #b8d5ff;
+        }
+
+
+        /* -------------------- */
+        /* FOOTER               */
+        /* -------------------- */
+
+        footer {
+            background-color: #101e33;
+            color: #cccccc;
+            text-align: center;
+            padding: 18px;
+            font-size: 14px;
+        }
+
+
+        /* -------------------- */
+        /* MOBILE DESIGN        */
+        /* -------------------- */
+
+        @media (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                margin: 10px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .about-container {
+                flex-direction: column;
+            }
+
+            .about-image {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
 </head>
+
+
 <body>
-  <!-- Add your HTML content here -->
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <div class="logo">
+            RCIII
+        </div>
+
+        <div>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#accomplishments">Accomplishments</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+    </nav>
+
+
+
+    <!-- HERO -->
+
+    <header class="hero">
+
+        <div class="profile-picture">
+            Your Photo
+        </div>
+
+        <h1>Roberto Cuellar III</h1>
+
+        <h2>
+            Data Engineering Student • Developer • Creator
+        </h2>
+
+        <p>
+            Exploring the intersection of data engineering, software development,
+            game design, and web technology while continuously learning and creating
+            projects that can make a positive impact.
+        </p>
+
+    </header>
+
+
+
+    <!-- ABOUT / MISSION -->
+
+    <section id="about">
+
+        <div class="about-container">
+
+            <div class="about-image">
+                Add Technology / Project Image
+            </div>
+
+            <div class="about-text">
+
+                <h2>About Me & Mission</h2>
+
+                <p>
+                    I am a Data Engineering major at Texas A&M University with a
+                    passion for game design, web development, and application
+                    development. I enjoy combining technical problem-solving with
+                    creativity to build projects that are both functional and
+                    meaningful.
+                </p>
+
+                <p>
+                    My mission is to use the opportunities, knowledge, and skills I
+                    have been fortunate enough to receive to create experiences that
+                    bring value and joy to others. I also believe that growth is a
+                    continuous process, and I strive to keep learning, improving, and
+                    challenging myself both as a developer and as a person.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- SKILLS -->
+
+    <section class="skills" id="skills">
+
+        <h2 class="section-title">Technical Skills</h2>
+
+        <p class="skills-intro">
+            My current technical experience includes programming, data analysis,
+            game development, and advanced mathematical concepts.
+        </p>
+
+        <div class="skill-list">
+
+            <div class="skill">C#</div>
+
+            <div class="skill">C++</div>
+
+            <div class="skill">JavaScript</div>
+
+            <div class="skill">Python</div>
+
+            <div class="skill">R</div>
+
+            <div class="skill">Unity</div>
+
+            <div class="skill">SQL</div>
+
+            <div class="skill">Machine Learning</div>
+
+            <div class="skill">Bayesian Statistics</div>
+
+            <div class="skill">Actuarial Mathematics</div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ACCOMPLISHMENTS -->
+
+    <section class="accomplishments" id="accomplishments">
+
+        <h2 class="section-title">Accomplishments</h2>
+
+        <div class="card-container">
+
+
+            <div class="card">
+
+                <h3>Dean's List</h3>
+
+                <p>
+                    Recognized for strong academic performance and achievement
+                    during my university studies.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>App Store Developer</h3>
+
+                <p>
+                    Experience developing and preparing an original mobile
+                    application for distribution through Apple's App Store.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Completed Novel</h3>
+
+                <p>
+                    Completed a full-length original novel, demonstrating long-term
+                    creative commitment, planning, revision, and project completion.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- PERSONAL INSPIRATIONS -->
+
+    <section class="inspirations">
+
+        <h2 class="section-title">Personal Inspirations</h2>
+
+        <p>
+            A few figures whose values, character, or creativity have influenced
+            the way I approach life and my work.
+        </p>
+
+        <div class="inspiration-container">
+
+
+            <div class="inspiration">
+
+                <h3>Jesus Christ</h3>
+
+                <p>
+                    An inspiration through principles of compassion, service,
+                    humility, forgiveness, and helping others.
+                </p>
+
+            </div>
+
+
+            <div class="inspiration">
+
+                <h3>Peter Parker</h3>
+
+                <p>
+                    A fictional character who represents perseverance,
+                    responsibility, sacrifice, and choosing to help others even
+                    when doing so is difficult.
+                </p>
+
+            </div>
+
+
+            <div class="inspiration">
+
+                <h3>Freddie Mercury</h3>
+
+                <p>
+                    An inspiration through creativity, individuality,
+                    confidence, artistic ambition, and an enduring commitment
+                    to his craft.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- PROJECTS -->
+
+    <section class="projects" id="projects">
+
+        <h2 class="section-title">Portfolio Projects</h2>
+
+        <div class="card-container">
+
+
+            <!-- PROJECT 1 -->
+
+            <div class="project-card">
+
+                <div class="project-image">
+                    Project Image
+                </div>
+
+                <div class="project-info">
+
+                    <h3>Project One</h3>
+
+                    <p>
+                        My first web development course project will be displayed
+                        here along with a description of the technologies used.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT 2 -->
+
+            <div class="project-card">
+
+                <div class="project-image">
+                    Project Image
+                </div>
+
+                <div class="project-info">
+
+                    <h3>Project Two</h3>
+
+                    <p>
+                        A future project demonstrating new web development
+                        concepts and skills learned throughout the course.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT 3 -->
+
+            <div class="project-card">
+
+                <div class="project-image">
+                    Project Image
+                </div>
+
+                <div class="project-info">
+
+                    <h3>Project Three</h3>
+
+                    <p>
+                        Another future project that will document my progress
+                        as I develop my web development skills.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+
+        <h2>Contact</h2>
+
+        <p>
+            Interested in connecting or learning more about my work?
+        </p>
+
+        <p>
+            Email:
+            <a href="mailto:rcuellar138@gmail.com">
+                rcuellar138@gmail.com
+            </a>
+        </p>
+
+        <p>
+            LinkedIn |
+            GitHub
+        </p>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 Roberto Cuellar III
+
+    </footer>
+
+
 </body>
+
 </html>
